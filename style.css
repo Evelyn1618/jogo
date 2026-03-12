@@ -1,0 +1,111 @@
+:root {
+    --vertical: 50%;
+    --horizontal:50%;
+    --velocidade: 2s;
+}
+
+#tabuleiro {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 500px;
+    background-color: rgb(123, 131, 248);
+    border: solid 5px black;
+    cursor: url(../img/martelo.png), auto;
+}
+
+#tabuleiro:active {
+    cursor: url(../img/martelo_hit.png), auto;
+
+}
+
+#numeros {
+    position: absolute;
+    top: 50%;
+    left: 70%;
+    transform: translateY(-50%);
+}
+
+label {
+    font-family: Impact, sans-serif;
+    font-size: 24pt;
+    color: rgb(171, 156, 255);
+    -webkit-text-stroke: 2px black;
+}
+h1 {
+    font-family: verdana, sans-serif;
+    font-size: 40pt;
+    margin-top: -8px;
+}
+
+#bala {
+    width: 50px;
+    text-shadow: 0px 0px 20px rgb(248, 7, 7);
+    position: absolute;
+    top: var(--vertical); /* Movimento no eixo Y */
+    left: var(--horizontal); /* Movimento no eixo X */
+    transform: translate(-50%, -50%);
+    transition: var(--velocidade);
+}
+
+body {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#game-over {
+    position: absolute; 
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 0, 0, 0.8);
+    width: 100%;
+    text-align: center;
+    font-size: 80pt;
+    display: none;
+
+}
+
+#btn-inicio {
+    font-size: 40pt;
+    font-family: cursive;
+    position: absolute;
+    z-index: 2;
+    cursor: pointer;
+    padding: 20px, 50px;
+    border-radius: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+main {
+    display: none;
+}
+
+@media screen and (max-width: 940px) {
+    #tabuleiro {
+        width: 400px;
+        height: 400px;
+        top: 5%;
+        left: 50%;
+        transform: translate(-50%, 0%);
+    }
+    
+    #numeros {
+        width: 400px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        bottom: 5%;
+        left: 50%;
+        transform: translate(-50%, 70%);
+    }
+
+    #bala {
+        font-size: 20pt;
+    
+    }
+}
